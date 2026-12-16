@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JM Florestal e Ambiental | Soluções Integradas Ltda.</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            forest: {
+              950: '#04120D',
+              900: '#061812',
+              800: '#0A241B',
+              700: '#0F3528',
+              600: '#154D3A',
+            },
+            emeraldVibrant: '#10B981',
+            limeElectric: '#84CC16',
+            cyanVibrant: '#06B6D4',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #061812; }
+    ::-webkit-scrollbar-thumb { background: #10B981; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #84CC16; }
+
+    .hero-glow {
+      background: radial-gradient(circle at 15% 20%, rgba(16, 185, 129, 0.28) 0%, transparent 45%),
+                  radial-gradient(circle at 85% 25%, rgba(6, 182, 212, 0.22) 0%, transparent 45%),
+                  radial-gradient(circle at 50% 85%, rgba(132, 204, 22, 0.16) 0%, transparent 50%);
+    }
+    .grid-pattern {
+      background-image: linear-gradient(to right, rgba(16, 185, 129, 0.07) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(16, 185, 129, 0.07) 1px, transparent 1px);
+      background-size: 38px 38px;
+    }
+    .glass-dark {
+      background: rgba(10, 36, 27, 0.82);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(16, 185, 129, 0.24);
+    }
+    .tab-panel {
+      animation: fadeIn 0.28s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .ba-range {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: ew-resize;
+    }
+    .ba-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 9999px;
+      background: #84CC16;
+      border: 3px solid #04120D;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-emerald-500 selection:text-white">
+
+  <!-- Toast de Notificação -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Botão Flutuante WhatsApp -->
+  <a href="https://wa.me/5567999999999?text=Ol%C3%A1%2C%20gostaria%20de%20falar%20com%20a%20equipe%20t%C3%A9cnica%20da%20JM%20Florestal."
+     target="_blank"
+     rel="noopener noreferrer"
+     class="fixed bottom-6 left-6 z-40 flex items-center gap-2.5 px-4 py-3 rounded-full bg-emerald-500 hover:bg-emerald-400 text-forest-950 font-extrabold text-xs sm:text-sm shadow-2xl shadow-emerald-500/40 transition-transform hover:scale-105">
+    <i data-lucide="message-circle" class="w-5 h-5"></i>
+    <span class="hidden sm:inline">WhatsApp Direto</span>
+  </a>
+
+  <!-- ===================================================================== -->
+  <!-- CABEÇALHO CORPORATIVO + NAVEGAÇÃO POR ABAS -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-forest-900/95 backdrop-blur-md border-b border-emerald-500/20 text-white shadow-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <button onclick="switchTab('index-trabalho')" class="flex items-center gap-3 text-left group">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-500 via-teal-500 to-lime-400 p-0.5 shadow-lg shadow-emerald-500/25 group-hover:scale-105 transition-transform">
+            <div class="w-full h-full bg-forest-900 rounded-[14px] flex items-center justify-center">
+              <svg class="w-8 h-8" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M15 38V18M15 26L9 21M15 22L20 17M15 18L11 12" stroke="#84CC16" stroke-width="2.4" stroke-linecap="round"/>
+                <circle cx="9" cy="20" r="2.5" fill="#10B981"/>
+                <circle cx="11" cy="11" r="2.8" fill="#84CC16"/>
+                <circle cx="17" cy="9" r="3" fill="#06B6D4"/>
+                <rect x="21" y="13" width="19" height="24" rx="3" fill="#059669" stroke="#A3E635" stroke-width="1.5"/>
+                <path d="M21 17H40" stroke="#F8FAFC" stroke-width="1.8"/>
+                <text x="30.5" y="29" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="9">JM</text>
+              </svg>
+            </div>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-white">JM Florestal</span>
+              <span class="hidden sm:inline-block px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full bg-lime-400/20 text-lime-300 border border-lime-400/30">&amp; Ambiental</span>
+            </div>
+            <p class="text-xs text-emerald-300/90 font-medium">Soluções Integradas Ltda. • Ribas do Rio Pardo, MS</p>
+          </div>
+        </button>
+
+        <div class="flex items-center gap-2.5">
+          <span class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-forest-800 border border-emerald-500/20 text-emerald-300 text-xs font-semibold">
+            <i data-lucide="shield-check" class="w-4 h-4 text-lime-400"></i>
+            <span>Ética, Segurança &amp; Conformidade</span>
+          </span>
+          <button onclick="switchTab('contato')" class="px-4 py-2.5 rounded-xl text-xs font-extrabold bg-gradient-to-r from-emerald-500 via-teal-400 to-lime-400 text-forest-950 hover:brightness-110 shadow-lg shadow-emerald-500/25 flex items-center gap-1.5 transition-all">
+            <i data-lucide="map-pin" class="w-4 h-4"></i>
+            <span>Contato &amp; Localização</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Abas Principais -->
+      <nav aria-label="Abas principais do site" class="flex items-center gap-2 overflow-x-auto pb-3 pt-1">
+        <button onclick="switchTab('index-trabalho')" id="btn-tab-index-trabalho" role="tab" aria-selected="true"
+                class="tab-btn flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all">
+          <i data-lucide="list-ordered" class="w-4 h-4"></i>
+          <span>0 • Index de Trabalho</span>
+        </button>
+
+        <button onclick="switchTab('sobre')" id="btn-tab-sobre" role="tab" aria-selected="false"
+                class="tab-btn flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all">
+          <i data-lucide="building-2" class="w-4 h-4"></i>
+          <span>Sobre Nós</span>
+        </button>
+
+        <button onclick="switchTab('provas')" id="btn-tab-provas" role="tab" aria-selected="false"
+                class="tab-btn flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all">
+          <i data-lucide="award" class="w-4 h-4"></i>
+          <span>Provas / Case</span>
+        </button>
+
+        <button onclick="switchTab('contato')" id="btn-tab-contato" role="tab" aria-selected="false"
+                class="tab-btn flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all">
+          <i data-lucide="map-pin" class="w-4 h-4"></i>
+          <span>Contato &amp; Localização</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- CONTEÚDO PRINCIPAL -->
+  <!-- ===================================================================== -->
+  <main class="min-h-[75vh]">
+
+    <!-- =================================================================== -->
+    <!-- ABA 0: INDEX DE TRABALHO (JANELINHA + PÁGINA DO GOOGLE POR TRABALHO) -->
+    <!-- =================================================================== -->
+    <section id="panel-index-trabalho" role="tabpanel" aria-labelledby="btn-tab-index-trabalho" class="tab-panel py-14">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center justify-center min-h-[55vh] space-y-6">
+
+        <!-- Pequena Janelinha com os Trabalhos Numerados -->
+        <div id="index-window-box" class="w-full max-w-md rounded-2xl bg-white border border-slate-200 shadow-2xl overflow-hidden">
+          <div class="px-4 py-3 bg-forest-900 text-white flex items-center justify-between border-b border-emerald-500/20">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-rose-400 inline-block"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-lime-400 inline-block"></span>
+              <span class="ml-1.5 font-display font-bold text-xs sm:text-sm text-lime-300">Index de Trabalho</span>
+            </div>
+            <span class="text-[11px] font-bold text-emerald-300/90">01 – 05</span>
+          </div>
+
+          <div class="divide-y divide-slate-100 text-sm">
+            <button onclick="openWorkFromIndex(0)" class="w-full px-4 py-3 text-left hover:bg-emerald-50/80 flex items-center justify-between gap-3 transition-colors group">
+              <span class="font-semibold text-slate-800 group-hover:text-emerald-800">
+                <strong class="font-extrabold text-emerald-700 mr-1.5">01.</strong> Produção de Mudas Clonais de Eucalipto
+              </span>
+              <i data-lucide="external-link" class="w-4 h-4 text-slate-400 group-hover:text-emerald-700 shrink-0"></i>
+            </button>
+
+            <button onclick="openWorkFromIndex(1)" class="w-full px-4 py-3 text-left hover:bg-cyan-50/80 flex items-center justify-between gap-3 transition-colors group">
+              <span class="font-semibold text-slate-800 group-hover:text-cyan-800">
+                <strong class="font-extrabold text-cyan-700 mr-1.5">02.</strong> Licenciamento Ambiental e Regularização Florestal
+              </span>
+              <i data-lucide="external-link" class="w-4 h-4 text-slate-400 group-hover:text-cyan-700 shrink-0"></i>
+            </button>
+
+            <button onclick="openWorkFromIndex(2)" class="w-full px-4 py-3 text-left hover:bg-lime-50/80 flex items-center justify-between gap-3 transition-colors group">
+              <span class="font-semibold text-slate-800 group-hover:text-lime-900">
+                <strong class="font-extrabold text-lime-700 mr-1.5">03.</strong> Consultoria e Coaching Ambiental Corporativo
+              </span>
+              <i data-lucide="external-link" class="w-4 h-4 text-slate-400 group-hover:text-lime-700 shrink-0"></i>
+            </button>
+
+            <button onclick="openWorkFromIndex(3)" class="w-full px-4 py-3 text-left hover:bg-teal-50/80 flex items-center justify-between gap-3 transition-colors group">
+              <span class="font-semibold text-slate-800 group-hover:text-teal-800">
+                <strong class="font-extrabold text-teal-700 mr-1.5">04.</strong> Laboratório de Análise e Desenvolvimento de Mudas
+              </span>
+              <i data-lucide="external-link" class="w-4 h-4 text-slate-400 group-hover:text-teal-700 shrink-0"></i>
+            </button>
+
+            <button onclick="openWorkFromIndex(4)" class="w-full px-4 py-3 text-left hover:bg-emerald-50/80 flex items-center justify-between gap-3 transition-colors group">
+              <span class="font-semibold text-slate-800 group-hover:text-emerald-800">
+                <strong class="font-extrabold text-emerald-700 mr-1.5">05.</strong> Monitoramento Ambiental e Recuperação de Áreas
+              </span>
+              <i data-lucide="external-link" class="w-4 h-4 text-slate-400 group-hover:text-emerald-700 shrink-0"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Página Individual do Trabalho + Link para Página do Google -->
+        <div id="trabalho-detalhe-view" class="hidden w-full max-w-4xl space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+            <button onclick="closeWorkPage()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs flex items-center gap-2">
+              <i data-lucide="arrow-left" class="w-4 h-4"></i>
+              <span>Voltar ao Index de Trabalho</span>
+            </button>
+            <div class="flex items-center gap-1.5">
+              <button onclick="openWorkFromIndex(0)" id="work-nav-0" class="work-nav-btn px-3 py-1.5 rounded-lg text-xs font-bold">01</button>
+              <button onclick="openWorkFromIndex(1)" id="work-nav-1" class="work-nav-btn px-3 py-1.5 rounded-lg text-xs font-bold">02</button>
+              <button onclick="openWorkFromIndex(2)" id="work-nav-2" class="work-nav-btn px-3 py-1.5 rounded-lg text-xs font-bold">03</button>
+              <button onclick="openWorkFromIndex(3)" id="work-nav-3" class="work-nav-btn px-3 py-1.5 rounded-lg text-xs font-bold">04</button>
+              <button onclick="openWorkFromIndex(4)" id="work-nav-4" class="work-nav-btn px-3 py-1.5 rounded-lg text-xs font-bold">05</button>
+            </div>
+          </div>
+
+          <div class="rounded-3xl bg-forest-900 text-white p-7 sm:p-9 shadow-2xl border border-emerald-500/30 space-y-6">
+            <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6 border-b border-emerald-500/20 pb-6">
+              <div class="space-y-2.5 max-w-3xl">
+                <span id="work-badge" class="inline-block px-3.5 py-1 rounded-full text-xs font-extrabold bg-lime-400 text-forest-950">TRABALHO 01</span>
+                <h2 id="work-title" class="font-display font-extrabold text-2xl sm:text-3xl text-white">Título do Trabalho</h2>
+                <p id="work-summary" class="text-slate-200 text-sm sm:text-base leading-relaxed">Descrição do serviço.</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-forest-950/90 border border-lime-400/30 min-w-[220px]">
+                <span class="text-[11px] uppercase font-bold text-slate-400">Indicador Principal (KPI)</span>
+                <p id="work-kpi" class="font-display font-extrabold text-lg text-lime-300 mt-1">KPI</p>
+              </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+              <div class="p-5 rounded-2xl bg-forest-950/70 border border-emerald-500/20 space-y-3">
+                <h3 class="font-display font-bold text-base text-lime-300 flex items-center gap-2">
+                  <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                  <span>Etapas de Execução</span>
+                </h3>
+                <ul id="work-steps" class="space-y-2.5 text-sm text-slate-200"></ul>
+              </div>
+
+              <div class="p-5 rounded-2xl bg-forest-950/70 border border-cyan-500/20 space-y-3">
+                <h3 class="font-display font-bold text-base text-cyan-300 flex items-center gap-2">
+                  <i data-lucide="package-check" class="w-5 h-5"></i>
+                  <span>Entregas e Resultados</span>
+                </h3>
+                <ul id="work-deliverables" class="space-y-2.5 text-sm text-slate-200"></ul>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+              <a id="work-google-link"
+                 href="https://www.google.com"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 class="px-5 py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-forest-950 font-extrabold text-xs sm:text-sm flex items-center gap-2 transition-all">
+                <i data-lucide="external-link" class="w-4 h-4"></i>
+                <span>Abrir Página do Google Deste Trabalho</span>
+              </a>
+
+              <button onclick="requestQuoteForCurrentWork()" class="px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-400 via-teal-300 to-lime-400 text-forest-950 font-extrabold text-xs sm:text-sm shadow-lg hover:brightness-110 flex items-center gap-2">
+                <i data-lucide="send" class="w-4 h-4"></i>
+                <span>Solicitar Orçamento Deste Serviço</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ABA 1: SOBRE NÓS -->
+    <!-- =================================================================== -->
+    <section id="panel-sobre" role="tabpanel" aria-labelledby="btn-tab-sobre" class="tab-panel hidden">
+      <div class="bg-forest-900 text-white hero-glow grid-pattern py-14 sm:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-7 space-y-5">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-bold">
+              <span class="w-2 h-2 rounded-full bg-lime-400 animate-pulse"></span>
+              PORTAL CORPORATIVO • OPERAÇÃO FLORESTAL E AMBIENTAL
+            </span>
+            <h1 class="font-display font-extrabold text-3xl sm:text-5xl leading-tight">
+              Sobre a JM Florestal e Ambiental
+              <span class="block text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-lime-300 to-cyan-400">
+                Soluções Integradas Ltda.
+              </span>
+            </h1>
+            <p class="text-slate-200 text-base sm:text-lg leading-relaxed">
+              Este portal apresenta nossa estrutura operacional, padrões de integridade e segurança alinhados às exigências de grandes indústrias como a <strong class="text-lime-300">Suzano S.A.</strong>, além de reunir nosso índice de trabalhos, provas de desempenho e localização em <strong class="text-cyan-300">Ribas do Rio Pardo (MS)</strong>.
+            </p>
+            <blockquote class="border-l-4 border-lime-400 pl-4 italic text-emerald-200 text-sm">
+              “Alcançando novos horizontes com ética, transparência, responsabilidade e qualidade.”
+            </blockquote>
+            <div class="flex flex-wrap gap-3 pt-2">
+              <button onclick="switchTab('index-trabalho')" class="px-6 py-3 rounded-2xl font-bold text-sm bg-gradient-to-r from-emerald-500 to-lime-400 text-forest-950 hover:brightness-110 shadow-lg flex items-center gap-2">
+                <i data-lucide="list-ordered" class="w-4 h-4"></i>
+                <span>Abrir Index de Trabalho</span>
+              </button>
+              <button onclick="switchTab('provas')" class="px-6 py-3 rounded-2xl font-semibold text-sm bg-forest-800 hover:bg-forest-700 text-white border border-emerald-400/30 flex items-center gap-2">
+                <i data-lucide="award" class="w-4 h-4 text-cyan-400"></i>
+                <span>Ver Provas / Case</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="rounded-3xl glass-dark p-6 space-y-4 text-sm shadow-2xl">
+              <h2 class="font-display font-bold text-lg text-lime-300 flex items-center gap-2 pb-2 border-b border-emerald-500/20">
+                <i data-lucide="layout-list" class="w-5 h-5"></i>
+                <span>O Que Este Site Apresenta</span>
+              </h2>
+              <ul class="space-y-3 text-slate-200 text-xs sm:text-sm">
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-lime-400 mt-0.5 shrink-0"></i>
+                  <span><strong>0 • Index de Trabalho:</strong> janela numerada com os trabalhos 01 a 05 e acesso direto à página de cada trabalho no Google.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-lime-400 mt-0.5 shrink-0"></i>
+                  <span><strong>Sobre Nós:</strong> apresentação institucional, ética, segurança, conformidade e redirecionamento entre abas.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-lime-400 mt-0.5 shrink-0"></i>
+                  <span><strong>Provas / Case:</strong> avaliações operacionais e comparador interativo Antes &amp; Depois.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-lime-400 mt-0.5 shrink-0"></i>
+                  <span><strong>Contato &amp; Localização:</strong> canais diretos, formulário de proposta e mapa da operação.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div class="rounded-3xl bg-white border border-slate-200 p-7 sm:p-9 shadow-md">
+          <div class="max-w-3xl">
+            <span class="px-3 py-1 rounded-full text-xs font-bold uppercase bg-emerald-100 text-emerald-800">Padrão Corporativo &amp; Conformidade</span>
+            <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 mt-2">Compromissos de Parceria Industrial</h2>
+            <p class="text-sm sm:text-base text-slate-600 mt-2">
+              Para atuar com grandes clientes industriais e florestais como a Suzano, estruturamos nossa operação sobre quatro pilares essenciais:
+            </p>
+          </div>
+
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-7">
+            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+              <i data-lucide="shield-check" class="w-6 h-6 text-emerald-600 mb-2.5"></i>
+              <h3 class="font-display font-bold text-slate-900">Ética e Integridade</h3>
+              <p class="text-xs text-slate-600 mt-1">Conduta transparente, zero tolerância a práticas ilícitas e respeito integral às normas de compliance.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+              <i data-lucide="hard-hat" class="w-6 h-6 text-cyan-600 mb-2.5"></i>
+              <h3 class="font-display font-bold text-slate-900">Segurança em Primeiro Lugar</h3>
+              <p class="text-xs text-slate-600 mt-1">Procedimentos operacionais seguros, uso correto de EPIs, prevenção de acidentes e cultura de cuidado.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+              <i data-lucide="leaf" class="w-6 h-6 text-lime-700 mb-2.5"></i>
+              <h3 class="font-display font-bold text-slate-900">Sustentabilidade Real</h3>
+              <p class="text-xs text-slate-600 mt-1">Licenciamento regularizado, proteção hídrica, recuperação de áreas e alinhamento a boas práticas ESG.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+              <i data-lucide="clipboard-check" class="w-6 h-6 text-teal-600 mb-2.5"></i>
+              <h3 class="font-display font-bold text-slate-900">Rastreabilidade e SLA</h3>
+              <p class="text-xs text-slate-600 mt-1">Indicadores monitorados, laudos por lote, documentação organizada e cumprimento de prazos.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ABA 2: PROVAS / CASE -->
+    <!-- =================================================================== -->
+    <section id="panel-provas" role="tabpanel" aria-labelledby="btn-tab-provas" class="tab-panel hidden py-14">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+
+        <div class="space-y-6">
+          <div>
+            <span class="px-3 py-1 rounded-full text-xs font-bold uppercase bg-lime-100 text-lime-800">Avaliações &amp; Evidências</span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 mt-2">Provas do Nosso Trabalho</h2>
+            <p class="mt-2 text-slate-600 max-w-3xl">Avaliações de desempenho, conformidade operacional e entregas técnicas que sustentam a confiança de parceiros do setor florestal.</p>
+          </div>
+
+          <div class="grid md:grid-cols-3 gap-6">
+            <article class="p-6 rounded-3xl bg-white border border-slate-200 shadow-md flex flex-col justify-between">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-emerald-100 text-emerald-800">VIVEIRO &amp; LABORATÓRIO</span>
+                  <span class="text-amber-500 font-bold text-sm">★★★★★ 5.0</span>
+                </div>
+                <p class="text-sm text-slate-700 leading-relaxed">
+                  “Lotes clonais uniformes, acompanhamento laboratorial constante e rastreabilidade por lote que facilitam o planejamento de plantio e reduzem perdas em campo.”
+                </p>
+              </div>
+              <div class="mt-5 pt-4 border-t border-slate-100">
+                <p class="font-bold text-sm text-slate-900">Coordenação de Silvicultura e Viveiro</p>
+                <p class="text-xs text-slate-500">Avaliação Operacional • Operação MS</p>
+              </div>
+            </article>
+
+            <article class="p-6 rounded-3xl bg-white border border-slate-200 shadow-md flex flex-col justify-between">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-cyan-100 text-cyan-800">LICENCIAMENTO &amp; PRAD</span>
+                  <span class="text-amber-500 font-bold text-sm">★★★★★ 5.0</span>
+                </div>
+                <p class="text-sm text-slate-700 leading-relaxed">
+                  “Documentação organizada, controle rigoroso de condicionantes e relatórios técnicos claros para recuperação de áreas e conformidade regulatória.”
+                </p>
+              </div>
+              <div class="mt-5 pt-4 border-t border-slate-100">
+                <p class="font-bold text-sm text-slate-900">Gestão de Meio Ambiente e Conformidade</p>
+                <p class="text-xs text-slate-500">Avaliação Técnica • Licenciamento e Áreas</p>
+              </div>
+            </article>
+
+            <article class="p-6 rounded-3xl bg-white border border-slate-200 shadow-md flex flex-col justify-between">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-lime-100 text-lime-800">COACHING ESG &amp; SST</span>
+                  <span class="text-amber-500 font-bold text-sm">★★★★★ 5.0</span>
+                </div>
+                <p class="text-sm text-slate-700 leading-relaxed">
+                  “Lideranças de campo mais preparadas para prevenção de desvios, gestão de resíduos e rotina alinhada a padrões de auditoria e segurança.”
+                </p>
+              </div>
+              <div class="mt-5 pt-4 border-t border-slate-100">
+                <p class="font-bold text-sm text-slate-900">Supervisão de Operações e Liderança</p>
+                <p class="text-xs text-slate-500">Avaliação de Capacitação • Cultura ESG</p>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="space-y-5">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+              <span class="px-3 py-1 rounded-full text-xs font-bold uppercase bg-cyan-100 text-cyan-800">Estudo de Caso Interativo</span>
+              <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 mt-2">Case: Antes &amp; Depois</h3>
+              <p class="text-sm text-slate-600 mt-1">Arraste o controle para comparar o cenário inicial com o resultado após a intervenção técnica.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="selectCase(0)" id="case-btn-0" class="case-btn px-4 py-2 rounded-xl text-xs font-bold bg-forest-900 text-lime-300">Case 01: Viveiro Clonal</button>
+              <button onclick="selectCase(1)" id="case-btn-1" class="case-btn px-4 py-2 rounded-xl text-xs font-bold bg-white border border-slate-200 text-slate-700">Case 02: Recuperação APP</button>
+              <button onclick="selectCase(2)" id="case-btn-2" class="case-btn px-4 py-2 rounded-xl text-xs font-bold bg-white border border-slate-200 text-slate-700">Case 03: Adequação ESG</button>
+            </div>
+          </div>
+
+          <div class="bg-forest-900 rounded-3xl p-5 sm:p-8 shadow-2xl border border-emerald-500/30 text-white">
+            <div class="relative w-full h-72 sm:h-96 rounded-2xl overflow-hidden select-none border border-emerald-500/30">
+              <div id="ba-after" class="absolute inset-0 bg-gradient-to-br from-emerald-700 via-emerald-600 to-lime-500 flex flex-col justify-between p-6 sm:p-8">
+                <div class="flex justify-end">
+                  <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-forest-950 text-lime-300 shadow">DEPOIS • PADRÃO JM</span>
+                </div>
+                <div class="max-w-md ml-auto text-right bg-forest-950/75 backdrop-blur-sm p-4 rounded-2xl border border-lime-400/30">
+                  <h4 id="after-title" class="font-display font-bold text-lg text-lime-300">Viveiro Automatizado de Alta Performance</h4>
+                  <p id="after-desc" class="text-xs sm:text-sm text-slate-100 mt-1">98,4% de taxa de pegamento em campo, bancadas suspensas e rastreabilidade digital completa por lote.</p>
+                </div>
+              </div>
+
+              <div id="ba-before-wrap" class="absolute inset-0 overflow-hidden" style="width: 50%;">
+                <div id="ba-before" class="w-full h-full bg-gradient-to-br from-amber-900 via-stone-800 to-slate-800 flex flex-col justify-between p-6 sm:p-8" style="min-width: 100vw;">
+                  <div class="flex justify-start">
+                    <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-500 text-forest-950 shadow">ANTES • DIAGNÓSTICO INICIAL</span>
+                  </div>
+                  <div class="max-w-md bg-black/65 backdrop-blur-sm p-4 rounded-2xl border border-amber-400/30">
+                    <h4 id="before-title" class="font-display font-bold text-lg text-amber-300">Área em Preparo / Baixa Uniformidade</h4>
+                    <p id="before-desc" class="text-xs sm:text-sm text-slate-200 mt-1">Solo exposto, irrigação manual irregular e perdas elevadas por estresse hídrico e patógenos.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div id="ba-divider" class="absolute top-0 bottom-0 w-1 bg-lime-400 shadow-lg pointer-events-none" style="left: 50%;"></div>
+
+              <input type="range" min="5" max="95" value="50" oninput="updateSlider(this.value)" aria-label="Comparar Antes e Depois"
+                     class="ba-range absolute inset-0 w-full h-full z-20" />
+            </div>
+
+            <div class="grid sm:grid-cols-3 gap-4 mt-6">
+              <div class="p-4 rounded-2xl bg-forest-950/80 border border-emerald-500/20">
+                <span class="text-xs text-slate-400 uppercase font-bold">Resultado Comprovado</span>
+                <p id="case-metric-1" class="font-display font-extrabold text-2xl text-lime-400 mt-1">+98,4% Pegamento</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-forest-950/80 border border-emerald-500/20">
+                <span class="text-xs text-slate-400 uppercase font-bold">Redução de Perdas</span>
+                <p id="case-metric-2" class="font-display font-extrabold text-2xl text-cyan-400 mt-1">-42% Replantio</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-forest-950/80 border border-emerald-500/20">
+                <span class="text-xs text-slate-400 uppercase font-bold">Prazo de Entrega</span>
+                <p id="case-metric-3" class="font-display font-extrabold text-2xl text-emerald-400 mt-1">100% no SLA</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ABA 3: CONTATO & LOCALIZAÇÃO DO TRABALHO -->
+    <!-- =================================================================== -->
+    <section id="panel-contato" role="tabpanel" aria-labelledby="btn-tab-contato" class="tab-panel hidden py-14">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+
+          <div class="lg:col-span-7 bg-white rounded-3xl p-7 sm:p-9 shadow-xl border border-slate-200">
+            <span class="px-3 py-1 rounded-full text-xs font-bold uppercase bg-emerald-100 text-emerald-800">Atendimento Corporativo</span>
+            <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 mt-2">Contato e Solicitação de Proposta</h2>
+            <p class="text-sm text-slate-600 mt-1">Envie os dados do seu projeto para retorno técnico e comercial.</p>
+
+            <form onsubmit="handleBudgetSubmit(event)" class="mt-6 space-y-4">
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Nome Completo *</label>
+                  <input type="text" required placeholder="Seu nome" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:outline-none focus:border-emerald-500" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Empresa / Unidade *</label>
+                  <input type="text" required placeholder="Ex: Suzano S.A. / Fazenda" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:outline-none focus:border-emerald-500" />
+                </div>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Telefone / WhatsApp *</label>
+                  <input type="tel" required placeholder="(67) 99999-9999" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:outline-none focus:border-emerald-500" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold uppercase text-slate-700 mb-1">E-mail *</label>
+                  <input type="email" required placeholder="contato@empresa.com.br" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:outline-none focus:border-emerald-500" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Trabalho de Interesse *</label>
+                <select id="quote-service-select" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:outline-none focus:border-emerald-500">
+                  <option>01 - Produção de Mudas Clonais de Eucalipto</option>
+                  <option>02 - Licenciamento Ambiental e Regularização Florestal</option>
+                  <option>03 - Consultoria e Coaching Ambiental Corporativo</option>
+                  <option>04 - Laboratório de Análise e Desenvolvimento de Mudas</option>
+                  <option>05 - Monitoramento Ambiental e Recuperação de Áreas</option>
+                  <option>Pacote Integrado Completo</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Detalhes do Projeto *</label>
+                <textarea rows="3" required placeholder="Informe volume de mudas, área em hectares, município ou escopo de licenciamento..." class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:outline-none focus:border-emerald-500"></textarea>
+              </div>
+
+              <button type="submit" class="w-full py-3.5 rounded-2xl font-extrabold text-sm bg-gradient-to-r from-emerald-600 via-teal-500 to-lime-500 text-white hover:brightness-110 shadow-lg flex items-center justify-center gap-2 transition-all">
+                <i data-lucide="send" class="w-4 h-4"></i>
+                <span>Enviar Mensagem / Pedido de Proposta</span>
+              </button>
+            </form>
+          </div>
+
+          <div class="lg:col-span-5 space-y-5">
+            <div class="bg-forest-900 text-white rounded-3xl p-6 space-y-4 shadow-xl border border-emerald-500/30">
+              <h3 class="font-display font-bold text-xl text-lime-300">Canais Diretos</h3>
+
+              <div class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-forest-950/70">
+                <i data-lucide="phone" class="w-5 h-5 text-emerald-400 shrink-0"></i>
+                <div>
+                  <p class="text-[11px] uppercase text-slate-400 font-bold">Telefone Comercial</p>
+                  <p class="font-bold text-sm">(67) 3238-0000</p>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-forest-950/70">
+                <div class="flex items-center gap-3.5 min-w-0">
+                  <i data-lucide="mail" class="w-5 h-5 text-cyan-400 shrink-0"></i>
+                  <div class="truncate">
+                    <p class="text-[11px] uppercase text-slate-400 font-bold">E-mail Corporativo</p>
+                    <a href="mailto:contato@jmflorestalambiental.com.br" class="font-bold text-xs sm:text-sm text-cyan-300 hover:underline truncate block">contato@jmflorestalambiental.com.br</a>
+                  </div>
+                </div>
+                <button onclick="copyEmail()" class="px-3 py-1.5 rounded-lg bg-cyan-500/20 text-cyan-200 text-xs font-bold shrink-0">Copiar</button>
+              </div>
+
+              <a href="https://wa.me/5567999999999?text=Ol%C3%A1%2C%20gostaria%20de%20falar%20com%20a%20equipe%20t%C3%A9cnica%20da%20JM%20Florestal."
+                 target="_blank" rel="noopener noreferrer"
+                 class="flex items-center justify-center gap-2 w-full py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-forest-950 font-extrabold text-sm transition-all">
+                <i data-lucide="message-circle" class="w-5 h-5"></i>
+                <span>Atendimento via WhatsApp</span>
+              </a>
+            </div>
+
+            <div class="bg-white rounded-3xl overflow-hidden shadow-xl border border-slate-200">
+              <div class="px-5 py-3.5 bg-forest-900 text-white">
+                <span class="font-display font-bold text-sm flex items-center gap-2">
+                  <i data-lucide="map-pin" class="w-4 h-4 text-lime-400"></i>
+                  <span>Localização do Trabalho • Ribas do Rio Pardo, MS</span>
+                </span>
+                <p class="text-xs text-slate-300 mt-0.5">Distrito Industrial • Ribas do Rio Pardo - Mato Grosso do Sul</p>
+              </div>
+              <iframe
+                title="Localização do trabalho - Ribas do Rio Pardo, MS"
+                src="https://www.google.com/maps?q=Ribas+do+Rio+Pardo,+MS&output=embed"
+                class="w-full h-64 border-0"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+              </iframe>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- RODAPÉ -->
+  <!-- ===================================================================== -->
+  <footer class="bg-forest-950 border-t border-emerald-500/20 text-slate-400 py-7 text-xs sm:text-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div class="flex items-center gap-2 text-white font-semibold">
+        <span class="px-2 py-0.5 rounded bg-emerald-500 text-forest-950 font-extrabold text-xs">JM</span>
+        <span>JM Florestal e Ambiental Soluções Integradas Ltda.</span>
+      </div>
+      <p>Ribas do Rio Pardo, MS • © 2026</p>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT: REDIRECIONAMENTO ENTRE ABAS E PÁGINAS DO GOOGLE -->
+  <!-- ===================================================================== -->
+  <script>
+    lucide.createIcons();
+
+    const tabs = ['index-trabalho', 'sobre', 'provas', 'contato'];
+    let currentWorkIndex = 0;
+
+    // Configure aqui se quiser que ao entrar em uma aba a pessoa seja redirecionada para outra aba:
+    // Exemplo: 'provas': 'contato'  -> ao entrar em "Provas / Case", redireciona para "Contato & Localização".
+    const tabRedirects = {
+      // 'provas': 'contato'
+    };
+
+    function switchTab(tabName, allowRedirect = true) {
+      if (allowRedirect && tabRedirects[tabName]) {
+        const targetTab = tabRedirects[tabName];
+        showToast(`Redirecionado para a aba "${targetTab}"...`);
+        switchTab(targetTab, false);
+        return;
+      }
+
+      tabs.forEach(t => {
+        const panel = document.getElementById(`panel-${t}`);
+        const btn = document.getElementById(`btn-tab-${t}`);
+        const isActive = t === tabName;
+        panel.classList.toggle('hidden', !isActive);
+        btn.setAttribute('aria-selected', String(isActive));
+        btn.className = isActive
+          ? 'tab-btn flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap bg-lime-400 text-forest-950 shadow-md transition-all'
+          : 'tab-btn flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap bg-forest-800/80 text-slate-200 hover:bg-forest-700 hover:text-lime-300 border border-emerald-500/20 transition-all';
+      });
+
+      if (tabName === 'index-trabalho') {
+        closeWorkPage();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Troque cada `googleUrl` abaixo pela página/link do Google específico daquele trabalho
+    const worksData = [
+      {
+        badge: 'TRABALHO 01 • PÁGINA DO SERVIÇO',
+        title: '01 - Produção de Mudas Clonais de Eucalipto',
+        quoteOption: '01 - Produção de Mudas Clonais de Eucalipto',
+        googleUrl: 'https://www.google.com/search?q=Producao+de+Mudas+Clonais+de+Eucalipto',
+        summary: 'Produção em escala com clones selecionados, fertirrigação automatizada, rustificação progressiva e expedição protegida para alto pegamento em campo.',
+        kpi: 'Sobrevivência pós-plantio (%)',
+        steps: [
+          'Manutenção de minijardim clonal com controle nutricional e sanitário.',
+          'Estaquiamento e enraizamento em estufas com controle climático.',
+          'Rustificação gradual para adaptação às condições de campo.',
+          'Expedição com proteção e rastreabilidade por lote.'
+        ],
+        deliverables: [
+          'Mudas uniformes com sistema radicular vigoroso.',
+          'Redução de replantio e maior previsibilidade silvicultural.',
+          'Rastreabilidade do lote até a entrega.'
+        ]
+      },
+      {
+        badge: 'TRABALHO 02 • PÁGINA DO SERVIÇO',
+        title: '02 - Licenciamento Ambiental e Regularização Florestal',
+        quoteOption: '02 - Licenciamento Ambiental e Regularização Florestal',
+        googleUrl: 'https://www.google.com/search?q=Licenciamento+Ambiental+e+Regularizacao+Florestal',
+        summary: 'Condução técnica e documental de estudos ambientais, licenças e regularizações junto aos órgãos competentes com foco em conformidade legal.',
+        kpi: 'Aprovação dentro do prazo',
+        steps: [
+          'Levantamento documental, fundiário e ambiental da área ou operação.',
+          'Elaboração de estudos técnicos (RAS, PCA, PRAD) e protocolos de LP, LI e LO.',
+          'Cadastro Ambiental Rural (CAR), outorgas e autorizações florestais.',
+          'Gestão de condicionantes e prazos regulatórios.'
+        ],
+        deliverables: [
+          'Processos estruturados e acompanhados até a emissão.',
+          'Controle preventivo de condicionantes e vencimentos.',
+          'Operação alinhada à legislação ambiental.'
+        ]
+      },
+      {
+        badge: 'TRABALHO 03 • PÁGINA DO SERVIÇO',
+        title: '03 - Consultoria e Coaching Ambiental Corporativo',
+        quoteOption: '03 - Consultoria e Coaching Ambiental Corporativo',
+        googleUrl: 'https://www.google.com/search?q=Consultoria+e+Coaching+Ambiental+Corporativo',
+        summary: 'Desenvolvimento de lideranças e equipes operacionais para consolidar práticas ESG, segurança ambiental e preparo para auditorias.',
+        kpi: 'Equipes capacitadas / redução de desvios',
+        steps: [
+          'Diagnóstico de rotinas ambientais e pontos críticos de atenção.',
+          'Mentoria e coaching para lideranças e supervisores.',
+          'Treinamentos práticos sobre resíduos, água e prevenção de falhas.',
+          'Checklist e preparação para auditorias.'
+        ],
+        deliverables: [
+          'Lideranças engajadas na prevenção de desvios.',
+          'Menor incidência de não conformidades em campo.',
+          'Cultura operacional alinhada a boas práticas.'
+        ]
+      },
+      {
+        badge: 'TRABALHO 04 • PÁGINA DO SERVIÇO',
+        title: '04 - Laboratório de Análise e Desenvolvimento de Mudas',
+        quoteOption: '04 - Laboratório de Análise e Desenvolvimento de Mudas',
+        googleUrl: 'https://www.google.com/search?q=Laboratorio+de+Analise+e+Desenvolvimento+de+Mudas',
+        summary: 'Análises técnicas de substratos, água, nutrição e sanidade para garantir qualidade mensurável e padrão dos lotes.',
+        kpi: 'Índice de vigor e pureza clonal',
+        steps: [
+          'Análise de substratos, água de irrigação e indicadores nutricionais.',
+          'Monitoramento fitossanitário preventivo.',
+          'Avaliação técnica dos lotes e emissão de laudos.',
+          'Ajustes de manejo baseados em dados.'
+        ],
+        deliverables: [
+          'Laudos técnicos e acompanhamento do Índice de Qualidade (IQD).',
+          'Decisões agronômicas baseadas em evidências.',
+          'Maior uniformidade sanitária dos lotes.'
+        ]
+      },
+      {
+        badge: 'TRABALHO 05 • PÁGINA DO SERVIÇO',
+        title: '05 - Monitoramento Ambiental e Recuperação de Áreas',
+        quoteOption: '05 - Monitoramento Ambiental e Recuperação de Áreas',
+        googleUrl: 'https://www.google.com/search?q=Monitoramento+Ambiental+e+Recuperacao+de+Areas',
+        summary: 'Execução e acompanhamento de restauração ecológica e recuperação de áreas degradadas (PRAD, APPs, nascentes e Reservas Legais).',
+        kpi: 'Área restaurada (hectares)',
+        steps: [
+          'Diagnóstico georreferenciado e plano de restauração.',
+          'Preparo de área, controle de invasoras e plantio de nativas.',
+          'Monitoramento periódico e registro técnico da evolução.',
+          'Elaboração de relatórios de acompanhamento.'
+        ],
+        deliverables: [
+          'Áreas monitoradas com evolução documentada.',
+          'Relatórios estruturados para governança ambiental.',
+          'Proteção de recursos hídricos e biodiversidade.'
+        ]
+      }
+    ];
+
+    function openWorkFromIndex(index) {
+      switchTab('index-trabalho', false);
+      currentWorkIndex = index;
+      const w = worksData[index];
+
+      document.getElementById('index-window-box').classList.add('hidden');
+      document.getElementById('trabalho-detalhe-view').classList.remove('hidden');
+
+      document.getElementById('work-badge').textContent = w.badge;
+      document.getElementById('work-title').textContent = w.title;
+      document.getElementById('work-summary').textContent = w.summary;
+      document.getElementById('work-kpi').textContent = w.kpi;
+      document.getElementById('work-google-link').href = w.googleUrl;
+
+      document.getElementById('work-steps').innerHTML = w.steps
+        .map(step => `<li class="flex items-start gap-2.5"><span class="w-2 h-2 rounded-full bg-lime-400 mt-2 shrink-0"></span><span>${step}</span></li>`)
+        .join('');
+
+      document.getElementById('work-deliverables').innerHTML = w.deliverables
+        .map(del => `<li class="flex items-start gap-2.5"><span class="w-2 h-2 rounded-full bg-cyan-400 mt-2 shrink-0"></span><span>${del}</span></li>`)
+        .join('');
+
+      worksData.forEach((_, i) => {
+        const navBtn = document.getElementById(`work-nav-${i}`);
+        navBtn.className = i === index
+          ? 'work-nav-btn px-3 py-1.5 rounded-lg text-xs font-extrabold bg-lime-400 text-forest-950'
+          : 'work-nav-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200';
+      });
+    }
+
+    function closeWorkPage() {
+      document.getElementById('trabalho-detalhe-view').classList.add('hidden');
+      document.getElementById('index-window-box').classList.remove('hidden');
+    }
+
+    function requestQuoteForCurrentWork() {
+      const w = worksData[currentWorkIndex];
+      const select = document.getElementById('quote-service-select');
+      if (select) {
+        select.value = w.quoteOption;
+      }
+      switchTab('contato', false);
+      showToast(`Serviço selecionado: ${w.title}`);
+    }
+
+    const casesData = [
+      {
+        beforeTitle: 'Área em Preparo / Baixa Uniformidade',
+        beforeDesc: 'Solo exposto, irrigação manual irregular e perdas elevadas por estresse hídrico e patógenos.',
+        afterTitle: 'Viveiro Automatizado de Alta Performance',
+        afterDesc: '98,4% de taxa de pegamento em campo, bancadas suspensas e rastreabilidade digital completa por lote.',
+        m1: '+98,4% Pegamento',
+        m2: '-42% Replantio',
+        m3: '100% no SLA'
+      },
+      {
+        beforeTitle: 'APP Degradada e Erosão em Nascente',
+        beforeDesc: 'Ausência de mata ciliar, assoreamento de curso d’água e risco de passivo ambiental.',
+        afterTitle: 'Área Restaurada com Nativas do Cerrado',
+        afterDesc: 'Plantio monitorado por drones, controle de invasoras e relatórios semestrais aprovados.',
+        m1: '120 ha Restaurados',
+        m2: '100% Conformidade',
+        m3: 'Zero Passivos'
+      },
+      {
+        beforeTitle: 'Operação com Desvios em Auditoria',
+        beforeDesc: 'Falta de padronização na segregação de resíduos e condicionantes próximas do vencimento.',
+        afterTitle: 'Cultura ESG Consolidada em Campo',
+        afterDesc: 'Equipes treinadas em coaching ambiental, calendário preventivo ativo e auditorias aprovadas.',
+        m1: '340+ Capacitados',
+        m2: '-78% Desvios ESG',
+        m3: 'Conformidade Total'
+      }
+    ];
+
+    function selectCase(index) {
+      const c = casesData[index];
+      document.getElementById('before-title').textContent = c.beforeTitle;
+      document.getElementById('before-desc').textContent = c.beforeDesc;
+      document.getElementById('after-title').textContent = c.afterTitle;
+      document.getElementById('after-desc').textContent = c.afterDesc;
+      document.getElementById('case-metric-1').textContent = c.m1;
+      document.getElementById('case-metric-2').textContent = c.m2;
+      document.getElementById('case-metric-3').textContent = c.m3;
+
+      casesData.forEach((_, i) => {
+        const btn = document.getElementById(`case-btn-${i}`);
+        btn.className = i === index
+          ? 'case-btn px-4 py-2 rounded-xl text-xs font-bold bg-forest-900 text-lime-300 shadow'
+          : 'case-btn px-4 py-2 rounded-xl text-xs font-bold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100';
+      });
+    }
+
+    function updateSlider(val) {
+      document.getElementById('ba-before-wrap').style.width = `${val}%`;
+      document.getElementById('ba-divider').style.left = `${val}%`;
+    }
+
+    function showToast(msg) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-forest-900 border border-lime-400 text-white text-xs sm:text-sm font-semibold shadow-2xl';
+      toast.innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-lime-400"></span><span>${msg}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => toast.remove(), 3500);
+    }
+
+    function copyEmail() {
+      navigator.clipboard.writeText('contato@jmflorestalambiental.com.br');
+      showToast('E-mail copiado para a área de transferência!');
+    }
+
+    function handleBudgetSubmit(e) {
+      e.preventDefault();
+      showToast('Mensagem enviada com sucesso! Retornaremos em breve.');
+      e.target.reset();
+    }
+
+    switchTab('index-trabalho', false);
+  </script>
+</body>
+</html>
